@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumate al grupo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cork: #b9895a;
+    --cork-dark: #9c6f45;
+    --ink: #2a1f14;
+    --paper: #faf6ee;
+    --mustard: #f2c14e;
+    --coral: #f2795c;
+    --sky: #6fbbd1;
+    --mint: #8fbf9f;
+    --teal: #2f8f80;
+    --teal-dark: #1f6459;
+    --tape: rgba(255,255,255,0.55);
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    font-family: 'Nunito', sans-serif;
+    color: var(--ink);
+    background-color: var(--cork);
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(0,0,0,0.10) 0, transparent 3%),
+      radial-gradient(circle at 78% 8%, rgba(0,0,0,0.09) 0, transparent 2.4%),
+      radial-gradient(circle at 34% 62%, rgba(0,0,0,0.09) 0, transparent 2.8%),
+      radial-gradient(circle at 63% 44%, rgba(0,0,0,0.08) 0, transparent 2.2%),
+      radial-gradient(circle at 90% 70%, rgba(0,0,0,0.10) 0, transparent 3%),
+      radial-gradient(circle at 20% 85%, rgba(0,0,0,0.08) 0, transparent 2.4%),
+      radial-gradient(circle at 50% 30%, rgba(255,255,255,0.05) 0, transparent 2%),
+      linear-gradient(160deg, var(--cork) 0%, var(--cork-dark) 100%);
+    background-size: 140px 140px, 160px 160px, 130px 130px, 150px 150px, 170px 170px, 140px 140px, 100% 100%, 100% 100%;
+    min-height: 100vh;
+    padding: 0 0 60px;
+    overflow-x: hidden;
+  }
+
+  .wrap{
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 54px 20px 0;
+  }
+
+  /* ---- header sticker ---- */
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 999px;
+    transform: rotate(-3deg);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+  }
+  .eyebrow-row{ text-align:center; }
+
+  h1{
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: clamp(52px, 11vw, 92px);
+    line-height: 0.95;
+    text-align: center;
+    margin: 18px 0 6px;
+    color: var(--paper);
+    text-shadow: 0 3px 0 rgba(0,0,0,0.18);
+  }
+
+  .sub{
+    text-align:center;
+    max-width: 480px;
+    margin: 0 auto 34px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff8ec;
+    opacity: 0.95;
+    line-height: 1.5;
+  }
+
+  /* ---- CTA ---- */
+  .cta-row{ text-align:center; margin-bottom: 56px; }
+
+  .cta{
+    position: relative;
+    display: inline-flex;
+    align-items:center;
+    gap: 10px;
+    background: var(--teal);
+    color: #fdfffe;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 19px;
+    text-decoration: none;
+    padding: 18px 34px;
+    border-radius: 16px;
+    box-shadow: 0 8px 0 var(--teal-dark), 0 14px 24px rgba(0,0,0,0.28);
+    transform: rotate(-1.5deg);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cta:hover{
+    transform: rotate(-1.5deg) translateY(-3px);
+    box-shadow: 0 11px 0 var(--teal-dark), 0 18px 28px rgba(0,0,0,0.3);
+  }
+  .cta:active{
+    transform: rotate(-1.5deg) translateY(2px);
+    box-shadow: 0 4px 0 var(--teal-dark), 0 8px 14px rgba(0,0,0,0.25);
+  }
+  .cta svg{ width: 24px; height: 24px; flex-shrink:0; }
+
+  .cta-hint{
+    display:block;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.75);
+  }
+
+  /* ---- corkboard notes ---- */
+  .board{
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 18px;
+    padding: 0 6px;
+  }
+
+  @media (min-width: 560px){
+    .board{ grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .note{
+    position: relative;
+    padding: 20px 16px 18px;
+    border-radius: 3px;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.35;
+    box-shadow: 0 10px 18px rgba(0,0,0,0.22);
+    transition: transform 0.2s ease;
+  }
+  .note:hover{ transform: translateY(-4px) scale(1.02); }
+
+  .note::before{
+    content:"";
+    position:absolute;
+    top: -12px;
+    left: 50%;
+    width: 46px;
+    height: 22px;
+    margin-left: -23px;
+    background: var(--tape);
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  }
+
+  .note.paper{ background: var(--paper); color: var(--ink); }
+  .note.mustard{ background: var(--mustard); color: var(--ink); }
+  .note.coral{ background: var(--coral); color: #fff8ee; }
+  .note.sky{ background: var(--sky); color: #0d2f37; }
+  .note.mint{ background: var(--mint); color: #163821; }
+
+  .n1{ transform: rotate(-4deg); }
+  .n2{ transform: rotate(3deg); }
+  .n3{ transform: rotate(-2deg); margin-top: 14px; }
+  .n4{ transform: rotate(4deg); }
+  .n5{ transform: rotate(-3deg); margin-top: 10px; }
+  .n6{ transform: rotate(2deg); }
+
+  .note:hover.n1{ transform: rotate(-4deg) translateY(-4px) scale(1.02); }
+  .note:hover.n2{ transform: rotate(3deg) translateY(-4px) scale(1.02); }
+  .note:hover.n3{ transform: rotate(-2deg) translateY(-4px) scale(1.02); }
+  .note:hover.n4{ transform: rotate(4deg) translateY(-4px) scale(1.02); }
+  .note:hover.n5{ transform: rotate(-3deg) translateY(-4px) scale(1.02); }
+  .note:hover.n6{ transform: rotate(2deg) translateY(-4px) scale(1.02); }
+
+  /* ---- footer ---- */
+  footer{
+    text-align:center;
+    margin-top: 60px;
+    padding: 0 24px;
+  }
+  footer p{
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,248,236,0.65);
+    line-height: 1.6;
+  }
+  footer a{
+    color: rgba(255,248,236,0.85);
+    word-break: break-all;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .note, .cta{ transition: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="eyebrow-row">
+      <span class="eyebrow">📌 grupo de wsp</span>
+    </div>
+
+    <h1>Sumate a la barra</h1>
+    <p class="sub">Memes, planes de random y ese chat que nunca duerme. Sin filtro, sin drama, con buena onda todo el año.</p>
+
+    <div class="cta-row">
+      <a class="cta" href="https://chat.whatsapp.com/GNhGwTaMFQp01idLRp2hVg?s=sh&p=a&ilr=1" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2zm0 1.67c2.19 0 4.25.85 5.79 2.4a8.2 8.2 0 0 1 2.41 5.84c0 4.55-3.7 8.25-8.25 8.25a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.55 3.7-8.25 8.29-8.25zm-4.55 4.66c-.16 0-.42.06-.64.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.16 1.7 2.68 4.19 3.66 2.07.82 2.49.66 2.94.62.45-.04 1.45-.59 1.65-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.45-.28-.24-.12-1.45-.71-1.67-.79-.22-.08-.39-.12-.55.13-.16.24-.63.79-.78.95-.14.16-.29.18-.53.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.4.08-.16.04-.31-.02-.43-.06-.12-.55-1.36-.76-1.86-.2-.48-.4-.42-.55-.42h-.4z"/></svg>
+        Unirme al grupo
+      </a>
+      <span class="cta-hint">te abre WhatsApp directo</span>
+    </div>
+
+    <div class="board">
+      <div class="note paper n1">Buena onda todo el día 🙌</div>
+      <div class="note coral n2">Se arma plan cuando menos lo esperás</div>
+      <div class="note mustard n3">Memes, fotos random y algún que otro caos</div>
+      <div class="note sky n4">Todos entran, nadie sobra</div>
+      <div class="note mint n5">Cero spam, cero venta rara</div>
+      <div class="note paper n6">Chat activo, respuestas rápidas 💬</div>
+    </div>
+
+    <footer>
+      <p>Este link es de invitación directa a WhatsApp.<br>
+      <a href="https://chat.whatsapp.com/GNhGwTaMFQp01idLRp2hVg?s=sh&p=a&ilr=1" target="_blank" rel="noopener">chat.whatsapp.com/GNhGwTaMFQp01idLRp2hVg</a></p>
+    </footer>
+  </div>
+
+</body>
+</html>
